@@ -10,9 +10,10 @@ import {
   RentalDiscoveryTracker,
 } from "@/components/new-rentals-dashboard";
 import { RegionalRentalDownloads } from "@/components/regional-rental-downloads";
+import { HousingSupportDashboard } from "@/components/housing-support-dashboard";
 import { RentalsDashboard } from "@/components/rentals-dashboard";
 
-type Tab = "rentals" | "flatting" | "new-rentals" | "jobs" | "groceries";
+type Tab = "housing-support" | "rentals" | "flatting" | "new-rentals" | "jobs" | "groceries";
 
 export function AppDashboard() {
   const [tab, setTab] = useState<Tab>("rentals");
@@ -39,7 +40,7 @@ export function AppDashboard() {
           top: 0,
           zIndex: 50,
           display: "flex",
-          justifyContent: "center",
+          justifyContent: "flex-start",
           gap: 8,
           padding: "10px 14px",
           overflowX: "auto",
@@ -56,6 +57,10 @@ export function AppDashboard() {
           style={tabStyle(tab === "rentals")}
         >
           🏠 Rentals
+        </button>
+
+        <button type="button" onClick={() => setTab("housing-support")} aria-pressed={tab === "housing-support"} style={tabStyle(tab === "housing-support")}>
+          Housing support
         </button>
 
         <button
@@ -101,6 +106,7 @@ export function AppDashboard() {
           <RentalsDashboard />
         </>
       )}
+      {tab === "housing-support" && <HousingSupportDashboard />}
       {tab === "flatting" && <FlattingDashboard />}
       {tab === "new-rentals" && <NewRentalsDashboard onOpenRentals={() => setTab("rentals")} />}
       {tab === "jobs" && (
